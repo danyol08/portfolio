@@ -24,8 +24,9 @@ npm run lint      # oxlint over src/
 ## Editing content
 
 - **Add / change a project:** edit `PROJECTS` in `content.js`. Put the screenshot in `src/assets/projects/web/` as `name.webp` and `name-thumb.webp` and reference `"name"` in `images`. `cover` is the index of the screenshot shown first.
+- **Phone-app project (like Bakal Log):** set `device: "phone"` on the project and build `images` with `screen("file-name", "Label", "One-line caption")`. Screens should be cropped to the phone screen only (no bezel); the portfolio draws the phone. Files go in `src/assets/projects/web/` as `file-name.webp`. No thumbnails are needed.
 - **Hero deck:** `HERO_ORDER` lists project ids, front to back.
-- **Project links:** projects have no links today, so none are rendered. Add a `link` field and a button in `Work.jsx` when you have real URLs.
+- **Project links:** a project with a `link` field gets a "Visit live site" button. Bakal Log links to https://bakallog.netlify.app/.
 - **Colours and type:** tokens at the top of `base.css`.
 
 ## Fallbacks

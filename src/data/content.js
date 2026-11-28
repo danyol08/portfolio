@@ -1,6 +1,6 @@
 import {
   Cpu, Boxes, Network, Server, Smartphone, Cloud, Code2, Database, Wrench,
-  ShieldCheck, Radio,
+  ShieldCheck, Radio, Warehouse,
 } from "lucide-react";
 import cvFile from "../assets/Daniel_Cruz_CV.pdf";
 
@@ -17,6 +17,9 @@ const shot = (name) => ({
   src: shots[`../assets/projects/web/${name}.webp`],
   thumb: shots[`../assets/projects/web/${name}-thumb.webp`],
 });
+
+// Phone screenshots: one cropped screen per image, plus the label and caption shown under the phones.
+const screen = (name, label, caption) => ({ src: shots[`../assets/projects/web/${name}.webp`], label, caption });
 
 export { cvFile };
 export const CV_FILENAME = "Daniel_Cruz_CV.pdf";
@@ -68,10 +71,11 @@ export const AVAILABILITY =
 export const SKILL_GROUPS = [
   { category: "AI-Assisted Development", icon: Cpu, items: ["Claude", "Claude Code", "Rapid Prototyping", "Architecture Ownership"] },
   { category: "ERP Development", icon: Boxes, items: ["Odoo 19", "Custom Modules", "Workflow Automation"] },
+  { category: "Business Systems", icon: Warehouse, items: ["Warehouse Management", "Inventory Management", "Fixed Asset Management", "RFID"] },
   { category: "API Integration", icon: Network, items: ["REST APIs", "Auth & Data Flow", "Third-Party Services"] },
-  { category: "Backend Development", icon: Server, items: ["FastAPI", "Python"] },
+  { category: "Backend Development", icon: Server, items: ["FastAPI", "Python", "Supabase"] },
   { category: "Mobile Development", icon: Smartphone, items: ["Flutter", "Dart"] },
-  { category: "Deployment & Hosting", icon: Cloud, items: ["Vercel", "Netlify"] },
+  { category: "Deployment & Hosting", icon: Cloud, items: ["Vercel", "Netlify", "Ubuntu VPS"] },
   { category: "Languages & Scripting", icon: Code2, items: ["Python", "VB.NET", "PHP", "HTML", "CSS"] },
   { category: "Database Management", icon: Database, items: ["MySQL", "PostgreSQL"] },
   { category: "Tools & Platforms", icon: Wrench, items: ["XAMPP", "Visual Studio", "VS Code", "Git", "DBeaver", "MySQL Workbench"] },
@@ -86,11 +90,11 @@ export const EXPERIENCE = [
     period: "Aug 2025 — Present",
     points: [
       "Diagnose and resolve software issues across client systems, minimizing downtime.",
-      "Design and deploy custom software solutions using an AI-assisted workflow (front-end + back-end).",
+      "Design and deploy custom software tailored to each client's business requirements, with optional barcode or RFID integration, using an AI-assisted workflow (front-end + back-end).",
       "Independently plan system architecture and manage API integration.",
       "Customize and extend Odoo ERP (v19) through module development and configuration.",
       "Built a custom Fixed Asset Management module for Odoo 19 (tracking, depreciation, asset management).",
-      "Deployed and hosted web applications on Vercel and Netlify for client projects.",
+      "Deployed and hosted web applications on Vercel, Netlify and Ubuntu-based VPS environments, managing server setup over SSH.",
     ],
   },
   {
@@ -157,13 +161,23 @@ export const PROJECTS = [
   },
   {
     id: 5,
-    title: "Ironlog",
-    // context: "Personal project",   // optional: add a line like this above the title
+    title: "Bakal Log",
+    context: "Personal project",
     description:
-      "A fitness tracking web app for logging workouts and meals and following your progress over time. It is organised into Home, Workout, Food, Progress, History and Profile sections.",
-    tags: [], // optional: add the stack, e.g. ["React", "Supabase"]
-    link: "https://bakallogs.netlify.app/",
-    images: ["ironlog1", "ironlog2", "ironlog3", "ironlog4"].map(shot), // optional: add screenshots, same as the other projects
+      "A training log for tracking workouts, meals and progress in one place. Log sets with a session timer and exercise guides, follow calories, macros, water and fasting against daily targets, and watch strength and body-weight trends build over time. Built with Flutter and Dart, with Supabase as the database.",
+    tags: ["Flutter / Dart", "Supabase", "PostgreSQL"],
+    link: "https://bakallog.netlify.app/",
+    device: "phone", // shows the screens in phones instead of the wide device frame
+    cover: 0,
+    images: [
+      screen("bakal-home", "Home", "Weight goal progress, today's routine, weekly workouts, streak and training volume at a glance."),
+      screen("bakal-workout", "Workout", "Log a session with a running timer. Each exercise opens a guide with start and end positions, muscles worked and step-by-step form."),
+      screen("bakal-food", "Food", "Calories and macros against daily targets, a water tracker, a fasting timer, copy previous day and custom recipes."),
+      screen("bakal-progress", "Progress", "Workouts, volume and sets over 7, 30 or 90 days, a body-weight trend and estimated 1RM for each exercise."),
+      screen("bakal-history", "History", "Every finished workout in one list, searchable by workout or exercise name."),
+      screen("bakal-profile", "Profile", "Body stats, goals and rest timer feed the calorie targets. Food search uses the USDA FoodData Central database."),
+      screen("bakal-login", "Sign in", "Sign in with a username or email, or create an account to start a training log."),
+    ],
   },
 ];
 
@@ -180,7 +194,12 @@ export const EDUCATION = {
   period: "2021 — 2025",
 };
 
-export const CERTIFICATIONS = ["Cisco Computer Hardware Basics", "Cisco Networking Basics"];
+export const CERTIFICATIONS = [
+  "Odoo 19 Functional Certification, Odoo S.A. (2026)",
+  "OPSWAT Introduction to Critical Infrastructure Protection (ICIP)",
+  "Cisco Computer Hardware Basics",
+  "Cisco Networking Basics",
+];
 
 // Formspree form endpoint (https://formspree.io/f/<id>)
 export const FORMSPREE_ENDPOINT = "https://formspree.io/f/mbgrzgjl";
