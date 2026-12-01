@@ -455,7 +455,7 @@ export default function Work() {
         <header className="section-head">
           <SplitHeading text="Selected work" className="section-title" />
           <Reveal as="p" className="section-blurb" delay={150}>
-            Systems and apps I've developed, from a salon transaction tracker to asset management, parking operations and a training log built with Flutter and Supabase.
+            Systems and apps I've developed, from a salon transaction tracker to asset management, parking operations, QR-based event attendance and a training log, built mostly with Flutter and Dart.
           </Reveal>
         </header>
 

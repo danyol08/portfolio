@@ -71,7 +71,7 @@ export const AVAILABILITY =
 export const SKILL_GROUPS = [
   { category: "AI-Assisted Development", icon: Cpu, items: ["Claude", "Claude Code", "Rapid Prototyping", "Architecture Ownership"] },
   { category: "ERP Development", icon: Boxes, items: ["Odoo 19", "Custom Modules", "Workflow Automation"] },
-  { category: "Business Systems", icon: Warehouse, items: ["Warehouse Management", "Inventory Management", "Fixed Asset Management", "RFID"] },
+  { category: "Business Systems", icon: Warehouse, items: ["Warehouse Management", "Inventory Management", "Fixed Asset Management", "Barcode / QR Systems", "Event & Attendance Systems", "RFID"] },
   { category: "API Integration", icon: Network, items: ["REST APIs", "Auth & Data Flow", "Third-Party Services"] },
   { category: "Backend Development", icon: Server, items: ["FastAPI", "Python", "Supabase"] },
   { category: "Mobile Development", icon: Smartphone, items: ["Flutter", "Dart"] },
@@ -93,6 +93,7 @@ export const EXPERIENCE = [
       "Design and deploy custom software tailored to each client's business requirements, with optional barcode or RFID integration, using an AI-assisted workflow (front-end + back-end).",
       "Independently plan system architecture and manage API integration.",
       "Customize and extend Odoo ERP (v19) through module development and configuration.",
+      "Built barcode/QR-integrated Flutter apps for real clients, including an event registration and attendance system used at a national convention.",
       "Built a custom Fixed Asset Management module for Odoo 19 (tracking, depreciation, asset management).",
       "Deployed and hosted web applications on Vercel, Netlify and Ubuntu-based VPS environments, managing server setup over SSH.",
     ],
@@ -148,6 +149,16 @@ export const PROJECTS = [
     tags: ["Flutter / Dart", "PostgreSQL", "FastAPI"],
     cover: 2,
     images: ["park1", "park2", "park3", "park4", "park5"].map(shot),
+  },
+  {
+    id: 6,
+    title: "Event Registration System",
+    context: "Developed at Barcotech Philippines Inc.",
+    description:
+      "A barcode-integrated registration and attendance system built for the 21st National Convention of Lawyer. Staff register walk-in attendees, print QR name tag stickers and issue certificates of attendance, while attendees are scanned by QR code at the door to record IN, BREAK OUT, BREAK IN and final OUT. A live monitoring dashboard shows who is present, on break or checked out, with per-day filtering, break totals, net attendance time and CSV export — and duplicate check-ins are blocked automatically. Built with Flutter and Dart.",
+    tags: ["Flutter / Dart", "QR / Barcode Scanning", "Attendance Tracking", "CSV / PDF Export"],
+    cover: 4,
+    images: ["evreg1", "evreg2", "evreg3", "evreg4", "evreg5"].map(shot),
   },
   {
     id: 4,
